@@ -67,6 +67,7 @@ a{color:var(--accent)}
     <button onclick="calcAdd('7')">7</button><button onclick="calcAdd('8')">8</button><button onclick="calcAdd('9')">9</button><button onclick="calcAdd('/')">/</button>
     <button onclick="calcAdd('4')">4</button><button onclick="calcAdd('5')">5</button><button onclick="calcAdd('6')">6</button><button onclick="calcAdd('*')">x</button>
     <button onclick="calcAdd('1')">1</button><button onclick="calcAdd('2')">2</button><button onclick="calcAdd('3')">3</button><button onclick="calcAdd('-')">-</button>
+    <button onclick="calcAdd('+')">+</button>
     <button onclick="calcAdd('0')">0</button><button onclick="calcAdd('.')">.</button><button onclick="calcClear()">C</button><button onclick="calcBack()">⌫</button>
     
   </div>
@@ -128,7 +129,6 @@ a{color:var(--accent)}
     <div><label>Width (px)</label><input type="number" id="newW" value="500"></div>
     <div><label>Height (px)</label><input type="number" id="newH" value="500"></div>
   </div>
-  <button onclick="resizePhoto()">Resize </button>
   <button onclick="resizePhoto()">Download</button>
   <img id="previewImg">
   <div class="result" id="photoResult">Photo select here, size input</div>
