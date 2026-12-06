@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HK Tools Lab - Himanshu Kumar | 7 Free Tools</title>
+<style>
+:root{--bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--primary:#0b2a54;--accent:#2563eb;--border:#e2e8f0}
+[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--primary:#113f80;--accent:#60a5fa;--border:#334155}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text)}
+header{background:var(--primary);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:22px} header b span{color:#60a5fa}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold;font-size:14px}
+.theme-btn{background:#fff;color:#0b2a54;border:0;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+.hero{background:var(--primary);color:#fff;padding:30px 20px;text-align:center}
+.hero img{width:120px;height:120px;object-fit:cover;border-radius:50%;border:4px solid #60a5fa}
+.hero h1{margin:10px 0 5px} .hero p{max-width:650px;margin:8px auto;color:#dbeafe;line-height:1.6}
+.hero .badge{background:#0d792a;padding:6px 14px;border-radius:20px;display:inline-block;font-size:13px;margin-top:8px}
+.container{max-width:1100px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr} nav{display:none}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card h2{margin:0 0 12px;color:var(--accent);font-size:20px}
+label{display:block;margin:10px 0 5px;font-size:14px;font-weight:bold}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none}
+button{width:100%;background:var(--accent);color:#fff;border:0;padding:12px;border-radius:8px;cursor:pointer;font-weight:bold;margin-top:12px;font-size:15px}
+button:hover{opacity:.9}
+.result{background:var(--bg);padding:12px;border-radius:8px;margin-top:12px;font-weight:bold;line-height:1.6;min-height:44px}
+.calc-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-btns button{margin:0;background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.calc-btns button.eq{background:#0d792a;color:#fff}
+.flex{display:flex;gap:10px} .flex>*{flex:1}
+#qrImg{max-width:200px;margin:10px auto;display:block}
+#previewImg{max-width:100%;margin-top:10px;border-radius:8px}
+footer{background:var(--primary);color:#fff;text-align:center;padding:16px;margin-top:20px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <b>HK <span>Tools Lab</span></b>
+  <nav><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Dark / Light</button>
+</header>
+
+<div class="hero" id="about">
+  <!-- Apni photo ka naam my-photo.jpg rakhna -->
+  <img src="himanshu.jpeg" onerror="this.src='https://via.placeholder.com/120?text=Himanshu'">
+  <h1>Himanshu Kumar</h1>
+  <p><b>Frontend Developer | Web Developer | Founder - HK Singh Publication</b><br>
+  Muzaffarpur, Bihar. I build responsive, fast and user-friendly websites using HTML, CSS & JavaScript. This is my HK Tools Lab - 7 Free Daily Use Tools for everyone.</p>
+  <div class="badge"> 7 Free Tools • No Login Needed</div>
+  <p style="font-size:14px">📞+91 8863943615 | ✉️ hk955539@gmail.com | 🔗 linkedin.com/in/himanshu-kumar-2b8418355</p>
+</div>
+
+<div class="container" id="tools">
+<div class="grid">
+
+<!-- 1 CALCULATOR -->
+<div class="card">
+  <h2>1. 🧮 Calculator</h2>
+  <input id="calcDisplay" readonly placeholder="0">
+  <div class="calc-btns" style="margin-top:10px">
+    <button onclick="calcAdd('7')">7</button><button onclick="calcAdd('8')">8</button><button onclick="calcAdd('9')">9</button><button onclick="calcAdd('/')">/</button>
+    <button onclick="calcAdd('4')">4</button><button onclick="calcAdd('5')">5</button><button onclick="calcAdd('6')">6</button><button onclick="calcAdd('*')">x</button>
+    <button onclick="calcAdd('1')">1</button><button onclick="calcAdd('2')">2</button><button onclick="calcAdd('3')">3</button><button onclick="calcAdd('-')">-</button>
+    <button onclick="calcAdd('0')">0</button><button onclick="calcAdd('.')">.</button><button onclick="calcClear()">C</button><button onclick="calcAdd('+')">+</button>
+  </div>
+  <button class="eq" onclick="calcEqual()">= Calculate</button>
+  <div class="result" id="calcResult">Result yahan aayega</div>
+</div>
+
+<!-- 2 EMI -->
+<div class="card">
+  <h2>2. 💰 EMI Calculator</h2>
+  <label>Loan Amount (₹)</label><input type="number" id="loan" placeholder="Ex: 100000">
+  <label>Interest Rate % (Yearly)</label><input type="number" id="rate" placeholder="Ex: 10">
+  <label>Time (Months)</label><input type="number" id="months" placeholder="Ex: 12">
+  <button onclick="calcEMI()">Calculate EMI</button>
+  <div class="result" id="emiResult"></div>
+</div>
+
+<!-- 3 DOB -->
+<div class="card">
+  <h2>3. 🎂 DOB Details</h2>
+  <label>Apni Date of Birth</label><input type="date" id="dob">
+  <button onclick="calcDOB()">Check My Details</button>
+  <div class="result" id="dobResult"></div>
+</div>
+
+<!-- 4 QR -->
+<div class="card">
+  <h2>4. 📷 QR Code Generator</h2>
+  <label>Text / Link likho</label><input id="qrText" placeholder="https://hksinghpublicationapp.netlify.app">
+  <button onclick="makeQR()">Generate QR Code</button>
+  <img id="qrImg" style="display:none">
+  <div class="result" id="qrResult">QR yahan banega</div>
+</div>
+
+<!-- 5 GST -->
+<div class="card">
+  <h2>5. 🧾 GST Calculator</h2>
+  <label>Amount (Without GST)</label><input type="number" id="gstAmt" placeholder="Ex: 1000">
+  <label>GST %</label>
+  <select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
+  <button onclick="calcGST()">Calculate GST</button>
+  <div class="result" id="gstResult"></div>
+</div>
+
+<!-- 6 WEATHER -->
+<div class="card">
+  <h2>6. 🌦️ Weather - All Country / State / City</h2>
+  <label>City ka naam likho</label><input id="city" placeholder="Ex: Muzaffarpur, Patna, Delhi, London">
+  <button onclick="getWeather()">Check Weather</button>
+  <div class="result" id="weatherResult">City likh ke check karo</div>
+  <p style="font-size:12px;color:var(--muted)">Powered by Open-Meteo (No API Key Needed)</p>
+</div>
+
+<!-- 7 PHOTO RESIZER -->
+<div class="card">
+  <h2>7. 🖼️ Photo Size - Bada / Chota / Lamba / Chauda</h2>
+  <label>Photo Select Karo</label><input type="file" id="photoInput" accept="image/*">
+  <div class="flex">
+    <div><label>Width (px)</label><input type="number" id="newW" value="500"></div>
+    <div><label>Height (px)</label><input type="number" id="newH" value="500"></div>
+  </div>
+  <button onclick="resizePhoto()">Resize & Download</button>
+  <img id="previewImg">
+  <div class="result" id="photoResult">Photo select karo, size daalo</div>
+</div>
+
+<!-- 8 ASK AI -->
+<div class="card">
+  <h2>8. 🤖 Ask AI - Any Question</h2>
+  <label>your Question</label>
+  <input id="aiQuestion" placeholder="Ex: EMI kya hota hai? Photo ka size kaise kam kare?">
+  <div class="flex">
+    <button onclick="askAI()">Ask AI ✨</button>
+    <button onclick="clearAI()" style="background:#64748b">Clear</button>
+  </div>
+  <div class="result" id="aiResult">AI will answer here...</div>
+  <p style="font-size:12px;color:var(--muted)">ANSWER</p>
+</div>
+
+<!-- CONTACT -->
+<div class="card" id="contact" style="grid-column:span 2">
+  <h2>📩 Contact Me - Himanshu Kumar</h2>
+  <div class="flex">
+    <input id="cName" placeholder="Your Name">
+    <input id="cPhone" placeholder="Mobile Number">
+  </div>
+  <textarea id="cMsg" rows="3" placeholder="Your Message..."></textarea>
+  <button onclick="sendContact()">Send Email</button>
+  <div class="result" id="contactResult">Message will be sent to hk955539@gmail.com</div>
+</div>
+
+</div>
+</div>
+  <footer> <a href="https://www.linkedin.com/in/himanshu-kumar-2b8418355" target="_blank">LinkedIn</a> |
+    <a href="https://github.com/Himanshu-bits88" target="_blank">GitHub</a>|
+    <a href="https://www.instagram.com/royal_himanshu_kumar_1013/" target="_blank">Instagram</a>|
+    <a href="https://hk-singh-from.vercel.app/" target="_blank">Portfolio</a>|
+    <a href="https://hksinghpublicationapp.netlify.app/" target="_blank">HK Singh Publication</a>|
+    <a href="mailto:hk955539@gmail.com" target="_blank">Email</a>
+   </footer>
+   <footer>copyright © 2026 HK Tools Lab | Made by Himanshu Kumar, Muzaffarpur, Bihar | Web Developer | HK Singh Publication</footer>
+
+<script>
+// Theme
+function toggleTheme(){
+  let t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("hk-theme", t);
+}
+if(localStorage.getItem("hk-theme")==="dark") document.documentElement.setAttribute("data-theme","dark");
+
+// 1 Calculator
+function calcAdd(v){ document.getElementById("calcDisplay").value += v; }
+function calcClear(){ document.getElementById("calcDisplay").value=""; document.getElementById("calcResult").innerText="Result yahan aayega"; }
+function calcEqual(){
+  let expression = document.getElementById("calcDisplay").value;
+  if(!/^(?:\d+(?:\.\d*)?|\.\d+)(?:[+\-*\/](?:\d+(?:\.\d*)?|\.\d+))*$/.test(expression)){
+    document.getElementById("calcResult").innerText = "Galat Calculation!";
+    return;
+  }
+  try{
+    let r = Function('"use strict"; return ('+expression+')')();
+    if(!Number.isFinite(r)) throw new Error("Invalid result");
+    document.getElementById("calcResult").innerText = "Result: " + r;
+  }catch(e){ document.getElementById("calcResult").innerText = "Galat Calculation!"; }
+}
+
+// 2 EMI
+function calcEMI(){
+  let P = Number(document.getElementById("loan").value);
+  let r = Number(document.getElementById("rate").value)/1200;
+  let n = Number(document.getElementById("months").value);
+  if(P<=0||r<0||n<=0||!Number.isInteger(n)) return document.getElementById("emiResult").innerText="Sahi loan amount, interest aur months bharo!";
+  let emi = r===0 ? P/n : P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  let total = emi*n;
+  document.getElementById("emiResult").innerHTML = "Monthly EMI: ₹"+emi.toFixed(2)+"<br>Total Payment: ₹"+total.toFixed(2)+"<br>Total Interest: ₹"+(total-P).toFixed(2);
+}
+
+// 3 DOB
+function calcDOB(){
+  let dobVal = document.getElementById("dob").value;
+  if(!dobVal) return document.getElementById("dobResult").innerText="DOB select karo!";
+  let dob = new Date(dobVal), today = new Date();
+  let age = today.getFullYear()-dob.getFullYear();
+  let m = today.getMonth()-dob.getMonth();
+  if(m<0||(m===0 && today.getDate()<dob.getDate())) age--;
+  let totalDays = Math.floor((today-dob)/(1000*60*60*24));
+  let totalMonths = (today.getFullYear()-dob.getFullYear())*12 + today.getMonth()-dob.getMonth();
+  if(today.getDate()<dob.getDate()) totalMonths--;
+  let nextBday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+  if(nextBday<today) nextBday.setFullYear(today.getFullYear()+1);
+  let daysLeft = Math.ceil((nextBday-today)/(1000*60*60*24));
+  document.getElementById("dobResult").innerHTML = "Age: "+age+" Years<br>Total Months: "+totalMonths+"<br>Total Days Lived: "+totalDays+" Days<br>Next Birthday in: "+daysLeft+" Days<br>DOB: "+dob.toDateString();
+}
+
+// 4 QR
+function makeQR(){
+  let t = document.getElementById("qrText").value.trim();
+  if(!t) return document.getElementById("qrResult").innerText="Text ya Link likho!";
+  let img = document.getElementById("qrImg");
+  img.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(t);
+  img.style.display="block";
+  document.getElementById("qrResult").innerText="QR Code ban gaya! Right click karke save kar lo.";
+}
+
+// 5 GST
+function calcGST(){
+  let amt = Number(document.getElementById("gstAmt").value);
+  let rate = Number(document.getElementById("gstRate").value);
+  if(!amt) return document.getElementById("gstResult").innerText="Amount daalo!";
+  let gst = amt*rate/100;
+  document.getElementById("gstResult").innerHTML = "GST Amount: ₹"+gst.toFixed(2)+"<br>CGST: ₹"+(gst/2).toFixed(2)+" + SGST: ₹"+(gst/2).toFixed(2)+"<br><b>Total with GST: ₹"+(amt+gst).toFixed(2)+"</b>";
+}
+
+// 6 Weather - Open Meteo Geocoding + Forecast, no key
+async function getWeather(){
+  let city = document.getElementById("city").value.trim();
+  if(!city) return document.getElementById("weatherResult").innerText="City ka naam likho!";
+  document.getElementById("weatherResult").innerText="Loading Weather...";
+  try{
+    let geo = await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en&format=json").then(r=>r.json());
+    if(!geo.results) throw new Error("not found");
+    let loc = geo.results[0];
+    let w = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=auto`).then(r=>r.json());
+    let codes = {0:"Clear Sky ☀️",1:"Mainly Clear 🌤️",2:"Partly Cloudy ⛅",3:"Overcast ☁️",45:"Foggy 🌫️",51:"Light Drizzle 🌦️",61:"Light Rain 🌧️",71:"Light Snow ❄️",95:"Thunderstorm ⛈️"};
+    let cond = codes[w.current.weather_code] || "Weather Code: "+w.current.weather_code;
+    document.getElementById("weatherResult").innerHTML = `<b>${loc.name}, ${loc.admin1 || ""}, ${loc.country}</b><br>Condition: ${cond}<br>Temperature: ${w.current.temperature_2m}°C (Feels Like ${w.current.apparent_temperature}°C)<br>Humidity: ${w.current.relative_humidity_2m}%<br>Wind Speed: ${w.current.wind_speed_10m} km/h`;
+  }catch(e){
+    document.getElementById("weatherResult").innerText="City nahi mili! Sahi spelling likho - Ex: Patna, Delhi, Mumbai";
+  }
+}
+
+// 7 Photo Resizer
+let uploadedImg = null;
+document.getElementById("photoInput").addEventListener("change", function(e){
+  let file = e.target.files[0]; if(!file) return;
+  let reader = new FileReader();
+  reader.onload = function(ev){
+    uploadedImg = new Image();
+    uploadedImg.onload = function(){
+      document.getElementById("previewImg").src = ev.target.result;
+      document.getElementById("newW").value = uploadedImg.width;
+      document.getElementById("newH").value = uploadedImg.height;
+      document.getElementById("photoResult").innerText = "Original Size: "+uploadedImg.width+" x "+uploadedImg.height+" px";
+    };
+    uploadedImg.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+function resizePhoto(){
+  if(!uploadedImg) return document.getElementById("photoResult").innerText="Pehle photo select karo!";
+  let w = Number(document.getElementById("newW").value);
+  let h = Number(document.getElementById("newH").value);
+  if(!Number.isInteger(w)||!Number.isInteger(h)||w<=0||h<=0) return document.getElementById("photoResult").innerText="Sahi width aur height daalo!";
+  let canvas = document.createElement("canvas");
+  canvas.width = w; canvas.height = h;
+  canvas.getContext("2d").drawImage(uploadedImg, 0, 0, w, h);
+  let link = document.createElement("a");
+  link.download = "hk-resized-photo-"+w+"x"+h+".png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  document.getElementById("photoResult").innerText = "Ho gaya! New Size: "+w+" x "+h+" px - Download ho gaya.";
+}
+
+// 8 ASK AI - Free AI, No Key Needed
+async function askAI(){
+  let q = document.getElementById("aiQuestion").value.trim();
+  if(!q) return document.getElementById("aiResult").innerText="Please type your question!";
+  
+  document.getElementById("aiResult").innerText="AI is thinking, wait 2 minutes 🤔";
+  
+  try{
+    // Free AI API - No Key Needed
+    let myinfo ="HK Singh Publication ke founder Himanshu Kumar hoon. Muzaffarpur, Bihar se hoon. Frontend Developer aur Web Developer hoon. Ye HK Tools Lab me 7 free tools diye hain. Tum Himanshu ke HK Tools Lab ke helpful AI ho. Hindi + English mix me short aur simple jawab do. or book ,websites, book publishing amazon,self publishing, book marketing, book promotion, book selling, book writing, book editing, book designing, book formatting, book printing, book distribution, book launch, book review, book cover design, book illustration, book translation, book copyrighting, book royalties, book contracts, book agents, book publishers, book fairs, book events, book clubs, book communities and websites creates and lives project. Sawal: " + q;
+    let res = await fetch("https://text.pollinations.ai/" + encodeURIComponent(myinfo));
+    let ans = await res.text();
+    document.getElementById("aiResult").innerText = ans;
+  }catch(e){
+    document.getElementById("aiResult").innerText="The internet is slow or AI server is down. Try again later!";
+  }
+}
+function clearAI(){
+  document.getElementById("aiQuestion").value="";
+  document.getElementById("aiResult").innerText="Yahan AI ka jawab aayega...";
+}
+
+// Contact -> email
+function sendContact(){
+  let n = document.getElementById("cName").value;
+  let p = document.getElementById("cPhone").value;
+  let m = document.getElementById("cMsg").value;
+  if(!n||!m) return document.getElementById("contactResult").innerText="Naam aur Message bharo!";
+  let text = "Hello Himanshu, I am "+n+" ("+p+"). Message: "+m;
+  window.open("mailto:hk955539@gmail.com?subject=Contact%20Form&body="+encodeURIComponent(text), "_blank");
+  document.getElementById("contactResult").innerText="Email khul gaya! Message bhej do.";
+}
+</script>
+</body>
+</html>
