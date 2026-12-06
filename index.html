@@ -41,7 +41,7 @@ a{color:var(--accent)}
 <body>
 
 <header>
-  <b>HK <span>Tools Lab</span></b>
+  <b>HK <span>Free Tools Lab online</span></b>
   <nav><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <button class="theme-btn" onclick="toggleTheme()">🌙 Dark / Light</button>
 </header>
@@ -50,10 +50,10 @@ a{color:var(--accent)}
   <!-- Apni photo ka naam my-photo.jpg rakhna -->
   <img src="himanshu.jpeg" onerror="this.src='https://via.placeholder.com/120?text=Himanshu'">
   <h1>Himanshu Kumar</h1>
+  <h1 style="font-size:16px">Muzaffarpur, Bihar</h1>
   <p><b>Frontend Developer | Web Developer | Founder - HK Singh Publication</b><br>
-  Muzaffarpur, Bihar. I build responsive, fast and user-friendly websites using HTML, CSS & JavaScript. This is my HK Tools Lab - 7 Free Daily Use Tools for everyone.</p>
-  <div class="badge"> 7 Free Tools • No Login Needed</div>
-  <p style="font-size:14px">📞+91 8863943615 | ✉️ hk955539@gmail.com | 🔗 linkedin.com/in/himanshu-kumar-2b8418355</p>
+  I build responsive, fast and user-friendly websites using HTML, CSS & JavaScript and GitHub. This is my HK Tools Lab - 7 Free Daily Use Tools for everyone.</p>
+  <div class="badge"> 7 Free Tools • No Login/Signup Needed</div>
 </div>
 
 <div class="container" id="tools">
@@ -67,10 +67,11 @@ a{color:var(--accent)}
     <button onclick="calcAdd('7')">7</button><button onclick="calcAdd('8')">8</button><button onclick="calcAdd('9')">9</button><button onclick="calcAdd('/')">/</button>
     <button onclick="calcAdd('4')">4</button><button onclick="calcAdd('5')">5</button><button onclick="calcAdd('6')">6</button><button onclick="calcAdd('*')">x</button>
     <button onclick="calcAdd('1')">1</button><button onclick="calcAdd('2')">2</button><button onclick="calcAdd('3')">3</button><button onclick="calcAdd('-')">-</button>
-    <button onclick="calcAdd('0')">0</button><button onclick="calcAdd('.')">.</button><button onclick="calcClear()">C</button><button onclick="calcAdd('+')">+</button>
+    <button onclick="calcAdd('0')">0</button><button onclick="calcAdd('.')">.</button><button onclick="calcClear()">C</button><button onclick="calcBack()">⌫</button>
+    
   </div>
-  <button class="eq" onclick="calcEqual()">= Calculate</button>
-  <div class="result" id="calcResult">Result yahan aayega</div>
+  <button class="eq" onclick="calcEqual()">ENTER</button>
+  <div class="result" id="calcResult">Result here.. </div>
 </div>
 
 <!-- 2 EMI -->
@@ -79,14 +80,14 @@ a{color:var(--accent)}
   <label>Loan Amount (₹)</label><input type="number" id="loan" placeholder="Ex: 100000">
   <label>Interest Rate % (Yearly)</label><input type="number" id="rate" placeholder="Ex: 10">
   <label>Time (Months)</label><input type="number" id="months" placeholder="Ex: 12">
-  <button onclick="calcEMI()">Calculate EMI</button>
+  <button onclick="calcEMI()">ENTER</button>
   <div class="result" id="emiResult"></div>
 </div>
 
 <!-- 3 DOB -->
 <div class="card">
   <h2>3. 🎂 DOB Details</h2>
-  <label>Apni Date of Birth</label><input type="date" id="dob">
+  <label>Date of Birth Details</label><input type="date" id="dob">
   <button onclick="calcDOB()">Check My Details</button>
   <div class="result" id="dobResult"></div>
 </div>
@@ -94,10 +95,10 @@ a{color:var(--accent)}
 <!-- 4 QR -->
 <div class="card">
   <h2>4. 📷 QR Code Generator</h2>
-  <label>Text / Link likho</label><input id="qrText" placeholder="https://hksinghpublicationapp.netlify.app">
+  <label>Text / Link here..</label><input id="qrText" placeholder="https://hksinghpublicationapp.netlify.app">
   <button onclick="makeQR()">Generate QR Code</button>
   <img id="qrImg" style="display:none">
-  <div class="result" id="qrResult">QR yahan banega</div>
+  <div class="result" id="qrResult">QR code Details here..</Details></div>
 </div>
 
 <!-- 5 GST -->
@@ -106,30 +107,31 @@ a{color:var(--accent)}
   <label>Amount (Without GST)</label><input type="number" id="gstAmt" placeholder="Ex: 1000">
   <label>GST %</label>
   <select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
-  <button onclick="calcGST()">Calculate GST</button>
+  <button onclick="calcGST()">ENTER</button>
   <div class="result" id="gstResult"></div>
 </div>
 
 <!-- 6 WEATHER -->
 <div class="card">
   <h2>6. 🌦️ Weather - All Country / State / City</h2>
-  <label>City ka naam likho</label><input id="city" placeholder="Ex: Muzaffarpur, Patna, Delhi, London">
+  <label>City name here </label><input id="city" placeholder="Ex: Muzaffarpur, Patna, Delhi, London , patna, greater Noida, Puna">
   <button onclick="getWeather()">Check Weather</button>
-  <div class="result" id="weatherResult">City likh ke check karo</div>
+  <div class="result" id="weatherResult">City/State/Country Details here..</div>
   <p style="font-size:12px;color:var(--muted)">Powered by Open-Meteo (No API Key Needed)</p>
 </div>
 
 <!-- 7 PHOTO RESIZER -->
 <div class="card">
-  <h2>7. 🖼️ Photo Size - Bada / Chota / Lamba / Chauda</h2>
-  <label>Photo Select Karo</label><input type="file" id="photoInput" accept="image/*">
+  <h2>7. 🖼️ Photo Size - Big / Small / Long / wide</h2>
+  <label>Photo Select here </label><input type="file" id="photoInput" accept="image/*">
   <div class="flex">
     <div><label>Width (px)</label><input type="number" id="newW" value="500"></div>
     <div><label>Height (px)</label><input type="number" id="newH" value="500"></div>
   </div>
-  <button onclick="resizePhoto()">Resize & Download</button>
+  <button onclick="resizePhoto()">Resize </button>
+  <button onclick="resizePhoto()">Download</button>
   <img id="previewImg">
-  <div class="result" id="photoResult">Photo select karo, size daalo</div>
+  <div class="result" id="photoResult">Photo select here, size input</div>
 </div>
 
 <!-- 8 ASK AI -->
@@ -163,6 +165,7 @@ a{color:var(--accent)}
     <a href="https://github.com/Himanshu-bits88" target="_blank">GitHub</a>|
     <a href="https://www.instagram.com/royal_himanshu_kumar_1013/" target="_blank">Instagram</a>|
     <a href="https://hk-singh-from.vercel.app/" target="_blank">Portfolio</a>|
+    <a href="https://hksinghbookdetailspurchases.netlify.app/" target="_blank">HK Singh Book Details</a>|
     <a href="https://hksinghpublicationapp.netlify.app/" target="_blank">HK Singh Publication</a>|
     <a href="mailto:hk955539@gmail.com" target="_blank">Email</a>
    </footer>
@@ -179,7 +182,8 @@ if(localStorage.getItem("hk-theme")==="dark") document.documentElement.setAttrib
 
 // 1 Calculator
 function calcAdd(v){ document.getElementById("calcDisplay").value += v; }
-function calcClear(){ document.getElementById("calcDisplay").value=""; document.getElementById("calcResult").innerText="Result yahan aayega"; }
+function calcClear(){ document.getElementById("calcDisplay").value=""; document.getElementById("calcResult").innerText="Result here..."; }
+function calcBack(){ let d = document.getElementById("calcDisplay"); d.value = d.value.slice(0,-1); }
 function calcEqual(){
   let expression = document.getElementById("calcDisplay").value;
   if(!/^(?:\d+(?:\.\d*)?|\.\d+)(?:[+\-*\/](?:\d+(?:\.\d*)?|\.\d+))*$/.test(expression)){
@@ -287,7 +291,8 @@ function resizePhoto(){
   link.download = "hk-resized-photo-"+w+"x"+h+".png";
   link.href = canvas.toDataURL("image/png");
   link.click();
-  document.getElementById("photoResult").innerText = "Ho gaya! New Size: "+w+" x "+h+" px - Download ho gaya.";
+  document.getElementById("photoResult").innerText = " New Size Created: "+w+" x "+h+" px";
+  document.getElementById("photoPreview").innerText = "download accepted";
 }
 
 // 8 ASK AI - Free AI, No Key Needed
