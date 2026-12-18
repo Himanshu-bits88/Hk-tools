@@ -351,9 +351,24 @@
         grid-template-columns: repeat(2, 1fr)
       }
 
-      .sidebar {
-        display: none
+      .app{
+        flex-direction: column;
       }
+      .sidebar {
+        width: auto;
+        height: auto;
+        position: static;
+        padding: 16px;
+      }
+      .sidebar{
+        display:flex;
+        flex-wrap:wrap;
+        gap: 8px;
+        align-items:center;
+      }
+      .logo{width:100%}
+      .side-box{display:none}
+      .sidebar hr{display:none}
 
       .hero h1 {
         font-size: 30px
