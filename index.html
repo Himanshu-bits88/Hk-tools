@@ -620,12 +620,21 @@
     function calcAdd(v) { document.getElementById("calcDisplay").value += v; }
     function calcClear() { document.getElementById("calcDisplay").value = ""; document.getElementById("calcResult").innerText = "Result here..."; }
     function calcBack() { let d = document.getElementById("calcDisplay"); d.value = d.value.slice(0, -1); }
+  
     function calcEqual() {
-      let e = document.getElementById("calcDisplay").value;
-      if (!/^[0-9+\-*/. ]+$/.test(e)) { document.getElementById("calcResult").innerText = "Galat Calculation!"; return; }
-      try { let r = Function('"use strict"; return (' + e + ')')(); document.getElementById("calcResult").innerText = "Result: " + r; }
-      catch (err) { document.getElementById("calcResult").innerText = "Galat Calculation!"; }
+  let e = document.getElementById("calcDisplay").value;
+  let resultBox = document.getElementById("calcResult");
+  if (!/^[0-9+\-*/. ]+$/.test(e)) { resultBox.innerText = "Galat Calculation!"; return; }
+  try {
+    let r = Function('"use strict"; return (' + e + ')')();
+    if (r === Infinity || r === -Infinity) {
+      resultBox.innerText = "can't divide by 0";
+      return;
     }
+    if (isNaN(r)) { resultBox.innerText = "Galat Calculation!"; return; }
+    resultBox.innerText = "Result: " + r;
+  } catch (err) { resultBox.innerText = "Galat Calculation!"; }
+}
     function calcEMI() {
       let P = Number(document.getElementById("loan").value);
       let r = Number(document.getElementById("rate").value) / 1200;
