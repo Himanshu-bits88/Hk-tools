@@ -624,6 +624,8 @@
     function calcEqual() {
   let e = document.getElementById("calcDisplay").value;
   let resultBox = document.getElementById("calcResult");
+  e = e.replace(/(\d|\))\(/g, '$1*(');
+  e = e.replace(/\)(\d)/g, ')*$1');
   e = e.replaceAll("%","/100");
   if (!/^[0-9+\-*/.()%]+$/.test(e)) { resultBox.innerText = "Galat Calculation!"; return;}
   try {
