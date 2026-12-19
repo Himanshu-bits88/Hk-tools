@@ -584,9 +584,8 @@
       v.style.display = 'block';
       v.scrollIntoView({ behavior: 'smooth' });
       let html = '';
-      if (type === 'calc') {
-        html = '<h2>Calculator</h2><input id="calcDisplay" readonly placeholder="0"><div class="calc-btns" style="margin-top:10px"><button onclick="calcAdd(\'7\')">7</button><button onclick="calcAdd(\'8\')">8</button><button onclick="calcAdd(\'9\')">9</button><button onclick="calcAdd(\'/\')">/</button><button onclick="calcAdd(\'4\')">4</button><button onclick="calcAdd(\'5\')">5</button><button onclick="calcAdd(\'6\')">6</button><button onclick="calcAdd(\'*\')">x</button><button onclick="calcAdd(\'1\')">1</button><button onclick="calcAdd(\'2\')">2</button><button onclick="calcAdd(\'3\')">3</button><button onclick="calcAdd(\'-\')">-</button><button onclick="calcAdd(\'+\')">+</button><button onclick="calcAdd(\'0\')">0</button><button onclick="calcAdd(\'.\')">.</button><button onclick="calcClear()">C</button><button onclick="calcBack()">Back</button></div><button class="btn" onclick="calcEqual()">ENTER</button><div class="result" id="calcResult">Result here..</div>';
-      }
+       if (type === 'calc') {
+        html = '<h2 style="text-align:center;">Calculator</h2><input id="calcDisplay" readonly placeholder="0" style="width:380px;max-width:95%;display:block;margin:0 auto;text-align:right;font-size:28px;font-weight:bold;padding:10px;box-sizing:border-box;"><div class="calc-btns" style="width:380px;max-width:95%;margin:8px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"><button onclick="calcClear()">AC</button><button onclick="calcBracket()">()</button><button onclick="calcAdd(\'%\')">%</button><button onclick="calcAdd(\'/\')">÷</button><button onclick="calcAdd(\'7\')">7</button><button onclick="calcAdd(\'8\')">8</button><button onclick="calcAdd(\'9\')">9</button><button onclick="calcAdd(\'*\')">X</button><button onclick="calcAdd(\'4\')">4</button><button onclick="calcAdd(\'5\')">5</button><button onclick="calcAdd(\'6\')">6</button><button onclick="calcAdd(\'-\')">-</button><button onclick="calcAdd(\'1\')">1</button><button onclick="calcAdd(\'2\')">2</button><button onclick="calcAdd(\'3\')">3</button><button onclick="calcAdd(\'+\')">+</button><button onclick="calcAdd(\'0\')">0</button><button onclick="calcAdd(\'.\')">.</button><button onclick="calcBack()">⌫</button></div><button class="bnt" style="width:380px;max-width:95%;display:block;margin:8px auto;background:Green;color:white;font-weight:bold;border:none;padding:12px;font-size:18px;border-radius:8px;" onclick="calcEqual()">ENTER</button><div class="result" id="calcResult" style="width:380px;max-width:95%;margin:8px auto;background:blue;border:1px solid blue;color:white;font-weight:bold;padding:8px;border-radius:10px;text-align:left;">Result here..</div>';}
       if (type === 'emi') {
         html = '<h2>EMI Calculator</h2><label>Loan Amount (Rs)</label><input type="number" id="loan" placeholder="Ex: 100000"><label>Interest % Yearly</label><input type="number" id="rate" placeholder="Ex: 10"><label>Time (Months)</label><input type="number" id="months" placeholder="Ex: 12"><button class="btn" onclick="calcEMI()">Calculate</button><div class="result" id="emiResult"></div>';
       }
@@ -620,11 +619,13 @@
     function calcAdd(v) { document.getElementById("calcDisplay").value += v; }
     function calcClear() { document.getElementById("calcDisplay").value = ""; document.getElementById("calcResult").innerText = "Result here..."; }
     function calcBack() { let d = document.getElementById("calcDisplay"); d.value = d.value.slice(0, -1); }
+    function calcBracket(){ let d = document.getElementById("calcDisplay"); let v = d.value; let open = 0; let close = 0; for(let i=0; i<v.length; i++){ if(v[i]=='(') open++; if(v[i]==')') close++; } if(open > close){ d.value += ')'; } else { d.value += '('; } }
   
     function calcEqual() {
   let e = document.getElementById("calcDisplay").value;
   let resultBox = document.getElementById("calcResult");
-  if (!/^[0-9+\-*/. ]+$/.test(e)) { resultBox.innerText = "Galat Calculation!"; return; }
+  e = e.replaceAll("%","/100");
+  if (!/^[0-9+\-*/.()%]+$/.test(e)) { resultBox.innerText = "Galat Calculation!"; return;}
   try {
     let r = Function('"use strict"; return (' + e + ')')();
     if (r === Infinity || r === -Infinity) {
